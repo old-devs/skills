@@ -10,6 +10,8 @@ Add entries under **Unreleased** as you work; `scripts/release.sh` turns that se
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
 ### Changed
 
 - Renamed the `design-review` skill to `ui-review` (invoke it as `ui-review`; its folder and docs page moved accordingly). The platform contract is unchanged: guideline skills still provide `review-checklist.md` and `review-notes.md`.
@@ -23,5 +25,6 @@ Add entries under **Unreleased** as you work; `scripts/release.sh` turns that se
 - `design-review`: platform-agnostic design review with S1/S2/S3 severity, evidence rules and a fixed report format; loads the platform guideline skill through its `review-checklist.md` and `review-notes.md` contract.
 - Plugin packaging: `old-devs` marketplace, `old-devs-skills` plugin, docs pages, MIT license.
 
-[Unreleased]: https://github.com/old-devs/skills/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/old-devs/skills/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/old-devs/skills/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/old-devs/skills/releases/tag/v0.1.0

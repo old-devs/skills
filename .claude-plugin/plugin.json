@@ -1,6 +1,6 @@
 {
   "name": "old-devs-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "old-devs agent skills: build and review native macOS app interfaces against Apple's Human Interface Guidelines.",
   "author": {
     "name": "old-devs",
