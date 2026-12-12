@@ -10,6 +10,8 @@ Add entries under **Unreleased** as you work; `scripts/release.sh` turns that se
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-12
+
 ### Added
 
 - `ios-hig`: design and build native iPhone and iPad app UI by Apple's Human Interface Guidelines (iOS and iPadOS 26 and later, Liquid Glass). Destinations-and-actions workflow, archetypes, impact ladder, the `docs/ios-ui.md` decisions file, references for navigation and structure, controls, foundations (Dynamic Type, safe areas, colors), input and system features (gestures, haptics, iPad keyboard, pointer and Pencil, widgets, Live Activities, notifications), patterns, SwiftUI app structure and API map, React Native/Expo, Flutter and HTML/PWA, plus `scripts/audit_ios_ui.py`.
@@ -36,6 +38,7 @@ Add entries under **Unreleased** as you work; `scripts/release.sh` turns that se
 - `design-review`: platform-agnostic design review with S1/S2/S3 severity, evidence rules and a fixed report format; loads the platform guideline skill through its `review-checklist.md` and `review-notes.md` contract.
 - Plugin packaging: `old-devs` marketplace, `old-devs-skills` plugin, docs pages, MIT license.
 
-[Unreleased]: https://github.com/old-devs/skills/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/old-devs/skills/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/old-devs/skills/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/old-devs/skills/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/old-devs/skills/releases/tag/v0.1.0
