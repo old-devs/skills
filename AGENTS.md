@@ -32,7 +32,7 @@ Run `claude plugin validate . --strict` after touching either manifest.
 
 ## Platform skill contract
 
-`design-review` is platform-agnostic. Each platform guideline skill (`macos-hig` today; `ios-hig` and `web-ui` planned) must provide `references/review-checklist.md` (checklist sections in the shared pass order: structure, commands, controls, presentation, visuals, states, accessibility, archetype specifics) and `references/review-notes.md` (severity examples per area, usual questions, evidence recipes per input type), and say so in its SKILL.md. When `ios-hig` starts, move the Apple-wide material tagged "(shared)" in reference Contents lists into a model-invoked reference skill `apple-hig-core`; not before. Guideline skills are named `<platform>-hig` (or `web-ui`), never with "design" in the name.
+`ui-review` is platform-agnostic. Each platform guideline skill (`macos-hig` today; `ios-hig` and `web-ui` planned) must provide `references/review-checklist.md` (checklist sections in the shared pass order: structure, commands, controls, presentation, visuals, states, accessibility, archetype specifics) and `references/review-notes.md` (severity examples per area, usual questions, evidence recipes per input type), and say so in its SKILL.md. When `ios-hig` starts, move the Apple-wide material tagged "(shared)" in reference Contents lists into a model-invoked reference skill `apple-hig-core`; not before. Guideline skills are named `<platform>-hig` (or `web-ui`), never with "design" in the name.
 
 ## Prose
 
@@ -44,7 +44,7 @@ Run `claude plugin validate . --strict` after touching either manifest.
 
 Semantic versioning, one version for the whole plugin, kept in `.claude-plugin/plugin.json` (Claude Code offers an update only when it changes):
 
-- **major:** a skill is removed or renamed, or a contract changes (such as the files a platform skill provides to design-review);
+- **major:** a skill is removed or renamed, or a contract changes (such as the files a platform skill provides to ui-review);
 - **minor:** a new skill or new behavior;
 - **patch:** fixes and wording that keep behavior.
 

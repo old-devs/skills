@@ -1,6 +1,6 @@
 # macOS HIG review checklist
 
-The pass-by-pass checklist design-review runs on a Mac UI. Each item is a yes/no question; a "no" is a candidate finding, confirmed against the evidence before it is reported. Severity comes from design-review's rubric (S1 blocker, S2 major, S3 minor), with the macOS examples in `review-notes.md`: an accessibility "no" is S1 when it blocks a core feature for keyboard or VoiceOver users, and S2 otherwise. The sections follow the review passes in order (structure, commands, controls, presentation, visuals, states, accessibility, archetype specifics). Items are one per line, so `rg -n '<topic>'` finds them.
+The pass-by-pass checklist ui-review runs on a Mac UI. Each item is a yes/no question; a "no" is a candidate finding, confirmed against the evidence before it is reported. Severity comes from ui-review's rubric (S1 blocker, S2 major, S3 minor), with the macOS examples in `review-notes.md`: an accessibility "no" is S1 when it blocks a core feature for keyboard or VoiceOver users, and S2 otherwise. The sections follow the review passes in order (structure, commands, controls, presentation, visuals, states, accessibility, archetype specifics). Items are one per line, so `rg -n '<topic>'` finds them.
 
 ## Contents
 - [Structure and windows](#structure-and-windows)

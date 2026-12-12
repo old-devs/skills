@@ -1,6 +1,6 @@
 # Mac UI decisions file template
 
-Copy this into the project as `docs/mac-ui.md` and keep it current. It is the project's memory of UI decisions: macos-hig reads it before building, and design-review reads it as intent, so a departure listed here becomes a question in a review instead of a finding. Keep it short and factual; update it whenever a decision changes.
+Copy this into the project as `docs/mac-ui.md` and keep it current. It is the project's memory of UI decisions: macos-hig reads it before building, and ui-review reads it as intent, so a departure listed here becomes a question in a review instead of a finding. Keep it short and factual; update it whenever a decision changes.
 
 ```markdown
 # Mac UI decisions

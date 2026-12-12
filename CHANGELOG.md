@@ -2,13 +2,17 @@
 
 All notable changes to the old-devs-skills plugin. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 
-- **major:** a skill is removed or renamed, or its contract changes (for example the files a platform skill must provide to design-review);
+- **major:** a skill is removed or renamed, or its contract changes (for example the files a platform skill must provide to ui-review);
 - **minor:** a new skill, or new behavior in an existing one;
 - **patch:** fixes and wording changes that keep behavior.
 
 Add entries under **Unreleased** as you work; `scripts/release.sh` turns that section into the next version.
 
 ## [Unreleased]
+
+### Changed
+
+- Renamed the `design-review` skill to `ui-review` (invoke it as `ui-review`; its folder and docs page moved accordingly). The platform contract is unchanged: guideline skills still provide `review-checklist.md` and `review-notes.md`.
 
 ## [0.1.0] - 2026-12-12
 

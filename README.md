@@ -66,16 +66,16 @@ Restart Claude Code after an update to load the new version.
 Model- or user-reachable: type the name, or the agent reaches for it when a task fits.
 
 - **[macos-hig](./skills/design/macos-hig/SKILL.md)**: Design and build native macOS app UI by Apple's Human Interface Guidelines (macOS 26+, Liquid Glass), SwiftUI and AppKit first, with Electron, Tauri and HTML mockups as a secondary path. Command-first workflow, archetype-based window structure, and references for menus and shortcuts, controls, typography and color, patterns, and implementation. [Docs](./docs/design/macos-hig.md)
-- **[design-review](./skills/design/design-review/SKILL.md)**: Review an app's UI against its platform's guidelines and return prioritized, evidence-backed findings with concrete fixes. Works from code, screenshots, a running app, Figma or a written spec. Covers macOS today; iOS and web are planned. [Docs](./docs/design/design-review.md)
+- **[ui-review](./skills/design/ui-review/SKILL.md)**: Review an app's UI against its platform's guidelines and return prioritized, evidence-backed findings with concrete fixes. Works from code, screenshots, a running app, Figma or a written spec. Covers macOS today; iOS and web are planned. [Docs](./docs/design/ui-review.md)
 
 ## How the two fit together
 
 ```
 build:   macos-hig ──────────────▶ app UI
-review:  design-review ──▶ loads macos-hig ──▶ report ──▶ fix plan ──▶ macos-hig
+review:  ui-review ──▶ loads macos-hig ──▶ report ──▶ fix plan ──▶ macos-hig
 ```
 
-`design-review` is platform-agnostic: it detects the platform and loads that platform's guideline skill, which supplies the review checklist and review notes. Building and reviewing therefore share one source of truth, and adding iOS or web means adding a guideline skill, not another review skill.
+`ui-review` is platform-agnostic: it detects the platform and loads that platform's guideline skill, which supplies the review checklist and review notes. Building and reviewing therefore share one source of truth, and adding iOS or web means adding a guideline skill, not another review skill.
 
 ## Sources
 

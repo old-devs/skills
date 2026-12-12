@@ -1,6 +1,6 @@
 ---
 name: macos-hig
-description: Design and build native macOS app interfaces that follow Apple's Human Interface Guidelines (macOS 26 and later, Liquid Glass), with SwiftUI and AppKit first and Electron, Tauri or HTML mockups as a secondary path. Covers window structure, sidebars, toolbars, the menu bar and keyboard shortcuts, Settings windows, menu bar extras, controls, typography, color, Dark Mode and accessibility. Use it whenever the user wants to create, design, mock up or extend the UI of a Mac app, menu bar utility or "native-feeling" desktop app, even without mentioning the HIG, e.g. "make a mac app for X", "SwiftUI app for macOS", "add a settings window", "make it feel native on Mac". Requests in any language count. To critique or audit an existing UI, use design-review instead.
+description: Design and build native macOS app interfaces that follow Apple's Human Interface Guidelines (macOS 26 and later, Liquid Glass), with SwiftUI and AppKit first and Electron, Tauri or HTML mockups as a secondary path. Covers window structure, sidebars, toolbars, the menu bar and keyboard shortcuts, Settings windows, menu bar extras, controls, typography, color, Dark Mode and accessibility. Use it whenever the user wants to create, design, mock up or extend the UI of a Mac app, menu bar utility or "native-feeling" desktop app, even without mentioning the HIG, e.g. "make a mac app for X", "SwiftUI app for macOS", "add a settings window", "make it feel native on Mac". Requests in any language count. To critique or audit an existing UI, use ui-review instead.
 ---
 
 # macOS Human Interface Guidelines
@@ -22,7 +22,7 @@ The guidance is condensed from Apple's HIG (December 2026 edition: macOS 26 and 
 
 ### 0. Read the decisions file
 
-If the project has `docs/mac-ui.md`, read it first: it records the archetype, scenes, command table, Settings panes and deliberate departures from the HIG decided in earlier sessions. Follow it unless the user changes course. At the end of the task, create or update it from `references/decisions-template.md` (about 40 lines), so the next session and design-review start from the same decisions.
+If the project has `docs/mac-ui.md`, read it first: it records the archetype, scenes, command table, Settings panes and deliberate departures from the HIG decided in earlier sessions. Follow it unless the user changes course. At the end of the task, create or update it from `references/decisions-template.md` (about 40 lines), so the next session and ui-review start from the same decisions.
 
 ### 1. Pin down the stack and the archetype
 
@@ -86,11 +86,11 @@ Confirm each line, or say why it doesn't apply:
 - [ ] Icon-only controls have tooltips and accessibility labels; everything works by keyboard.
 - [ ] `docs/mac-ui.md` is created or updated.
 
-For code, run `python3 scripts/audit_macos_ui.py <src>` (heuristic lint; findings are hints to verify) and `python3 scripts/audit_macos_ui.py --commands <src>` to print the scenes, menu commands, shortcuts, toolbar and context items with a parity check. A full audit is design-review's job.
+For code, run `python3 scripts/audit_macos_ui.py <src>` (heuristic lint; findings are hints to verify) and `python3 scripts/audit_macos_ui.py --commands <src>` to print the scenes, menu commands, shortcuts, toolbar and context items with a parity check. A full audit is ui-review's job.
 
 ## Impact ladder
 
-When rules compete for attention, work top-down. The category names are shared with design-review.
+When rules compete for attention, work top-down. The category names are shared with ui-review.
 
 | Impact | Category | Must have | Anti-pattern | Open |
 |---|---|---|---|---|
@@ -122,8 +122,8 @@ This list lives only here. If a general UI/UX skill is also active, its web and 
 
 - **Design or spec requests:** window structure (an ASCII wireframe helps), the menu bar as a table (menu, items, shortcuts), toolbar items, sidebar sections, Settings panes, key states, and the control for each input with a one-line reason. Save the decisions to `docs/mac-ui.md` when working in a project.
 - **Code requests:** working code with the scenes (main window, `Settings`, `MenuBarExtra` if relevant), `.commands`, toolbar, shortcuts, accessibility labels and tooltips, light and dark support, standard components over custom drawing. When a requirement conflicts with the HIG, build what was asked and name the conflict and the HIG alternative in one sentence.
-- **Audits and critiques:** call the Skill tool with "design-review".
+- **Audits and critiques:** call the Skill tool with "ui-review".
 
-## Contract with design-review
+## Contract with ui-review
 
-design-review is platform-agnostic and loads this skill for Mac reviews. This skill provides `references/review-checklist.md` (the pass-by-pass checklist) and `references/review-notes.md` (macOS severity examples and evidence recipes). Keep both files and their names stable.
+ui-review is platform-agnostic and loads this skill for Mac reviews. This skill provides `references/review-checklist.md` (the pass-by-pass checklist) and `references/review-notes.md` (macOS severity examples and evidence recipes). Keep both files and their names stable.

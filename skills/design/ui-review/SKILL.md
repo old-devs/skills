@@ -1,9 +1,9 @@
 ---
-name: design-review
+name: ui-review
 description: Review an app's interface against its platform's design guidelines and return a prioritized, evidence-backed report with concrete fixes. Today it covers native macOS apps (Apple's Human Interface Guidelines, macOS 26 and later) built with SwiftUI, AppKit, Electron or Tauri, and it reviews code, screenshots, a running app, Figma frames, HTML mockups or a written UI spec. Use it whenever the user asks to review, audit, critique or sanity-check the design or UX of an app, asks whether a UI follows the HIG or "feels native", wants a pre-release design pass, or pastes a screenshot and asks what's wrong, e.g. "review my settings window", "is this mac-like enough?". Requests in any language count. To build new UI, use the platform's guideline skill (macos-hig) instead.
 ---
 
-# Design review
+# UI review
 
 Review an interface the way an experienced platform designer would: find what breaks the platform's conventions, explain why it matters to the people who use that platform every day, and give a fix concrete enough to apply. The guidelines live in the platform skills (today `macos-hig`). This skill owns the review discipline: scope, evidence, severity and the report.
 
@@ -39,7 +39,7 @@ Use `references/severity-rubric.md`: S1 blocker, S2 major, S3 minor, with bounda
 One finding per distinct problem; merge repeats into one finding that lists every location.
 
 ```markdown
-# <Platform> design review: <subject>
+# <Platform> UI review: <subject>
 
 **Scope:** <what was reviewed, inputs, stack, archetype, OS target>
 **Verdict:** <2-3 sentences: overall nativeness, the biggest risk, counts by severity>

@@ -8,7 +8,7 @@ The skill works command-first. Before any layout, the agent lists every action t
 
 Type `/macos-hig`, or the agent reaches for it automatically when a task fits.
 
-Reach for it when you build or mock up a Mac app, a menu bar utility, a settings window, or anything that should "feel native on macOS". For a critique of an interface that already exists, use [design-review](https://github.com/old-devs/skills/blob/main/docs/design/design-review.md) instead.
+Reach for it when you build or mock up a Mac app, a menu bar utility, a settings window, or anything that should "feel native on macOS". For a critique of an interface that already exists, use [ui-review](https://github.com/old-devs/skills/blob/main/docs/design/ui-review.md) instead.
 
 ## Archetypes
 
@@ -28,7 +28,7 @@ A short SKILL.md with the workflow, an impact ladder and the one list of iOS and
 
 ## Decisions file
 
-The skill keeps the project's UI decisions in `docs/mac-ui.md`: archetype, scenes, the command table, Settings panes and deliberate departures from the HIG. The next session reads it instead of re-deciding, and design-review treats the listed departures as intent.
+The skill keeps the project's UI decisions in `docs/mac-ui.md`: archetype, scenes, the command table, Settings panes and deliberate departures from the HIG. The next session reads it instead of re-deciding, and ui-review treats the listed departures as intent.
 
 ## Common questions
 
@@ -47,4 +47,4 @@ The current design (macOS 26 and later, Liquid Glass), with `#available` fallbac
 
 ## Where it fits
 
-A reach-for-it-anytime standalone for building Mac UI. Its sibling [design-review](https://github.com/old-devs/skills/blob/main/docs/design/design-review.md) loads it to judge existing Mac interfaces, so the two always share one set of rules. The project's decisions file, `docs/mac-ui.md`, carries choices from one session to the next and tells a review which departures are deliberate.
+A reach-for-it-anytime standalone for building Mac UI. Its sibling [ui-review](https://github.com/old-devs/skills/blob/main/docs/design/ui-review.md) loads it to judge existing Mac interfaces, so the two always share one set of rules. The project's decisions file, `docs/mac-ui.md`, carries choices from one session to the next and tells a review which departures are deliberate.

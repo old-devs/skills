@@ -15,11 +15,11 @@
     "hig",
     "swiftui",
     "appkit",
-    "design-review"
+    "ui-review"
   ],
   "skills": [
     "./skills/design/macos-hig",
-    "./skills/design/design-review"
+    "./skills/design/ui-review"
   ],
   "license": "MIT"
 }

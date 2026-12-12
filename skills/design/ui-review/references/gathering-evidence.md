@@ -1,4 +1,4 @@
-# Gathering evidence for a design review
+# Gathering evidence for a UI review
 
 Platform-neutral rules for collecting evidence. The platform skill's `references/review-notes.md` holds the concrete recipes (which files to read, which scripts to run, how to drive a running app). A finding is only as good as its evidence, so settle this before the passes.
 

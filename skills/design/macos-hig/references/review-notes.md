@@ -1,6 +1,6 @@
 # macOS review notes
 
-The macOS-specific half of a design review: severity examples per area, departures that are usually questions rather than findings, and recipes for gathering evidence from each kind of input. design-review owns the process, the S1/S2/S3 definitions and the report format; this file supplies what changes on the Mac. Read it together with `review-checklist.md`.
+The macOS-specific half of a UI review: severity examples per area, departures that are usually questions rather than findings, and recipes for gathering evidence from each kind of input. ui-review owns the process, the S1/S2/S3 definitions and the report format; this file supplies what changes on the Mac. Read it together with `review-checklist.md`.
 
 ## Contents
 - [Severity examples by area](#severity-examples-by-area)

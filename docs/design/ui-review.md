@@ -1,12 +1,12 @@
 ## What it does
 
-`design-review` reviews an app's interface against its platform's guidelines (Apple's Human Interface Guidelines for macOS today) and returns a short, prioritized report: blockers first, each finding tied to evidence, a HIG rule, the consequence for Mac users, and a concrete fix. It reviews SwiftUI or AppKit code, screenshots, a running app, Figma frames, HTML/Electron/Tauri mockups or a written spec.
+`ui-review` reviews an app's interface against its platform's guidelines (Apple's Human Interface Guidelines for macOS today) and returns a short, prioritized report: blockers first, each finding tied to evidence, a HIG rule, the consequence for Mac users, and a concrete fix. It reviews SwiftUI or AppKit code, screenshots, a running app, Figma frames, HTML/Electron/Tauri mockups or a written spec.
 
 The review reports only what it can see. Anything the input can't show (the menu bar in a screenshot set, behavior in a Figma file) goes to a "Not verified" section with the evidence that would settle it, instead of turning into a guessed finding. Findings are therefore fewer than a checklist dump, and each one holds up.
 
 ## When to reach for it
 
-Type `/design-review`, or the agent reaches for it automatically when a task fits.
+Type `/ui-review`, or the agent reaches for it automatically when a task fits.
 
 Reach for it before a release, when an app "doesn't feel like a Mac app" and you want to know why, or when you inherit a UI built for another platform. To build new UI instead, use [macos-hig](https://github.com/old-devs/skills/blob/main/docs/design/macos-hig.md).
 
