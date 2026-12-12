@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audit-settings-screen
+expected_outcome: |
+  A prioritized list of HIG violations in SettingsView.swift (settings as a sheet from a toolbar gear instead of a Settings scene with Cmd-comma; OK/Apply/Cancel buttons instead of instant-apply; switches everywhere instead of checkboxes; 8-option segmented control instead of a pop-up; hard-coded colors and font sizes incl. 9 pt; in-app Light/Dark theme picker; 'PREFERENCES' heading and title case labels; destructive Clear History without role/confirmation/undo; 44pt help button; card styling) and a rewritten file using a Settings scene, Form with grouped or columns style, proper controls, semantic colors.
+context:
+  scaffold_script: place-files.sh

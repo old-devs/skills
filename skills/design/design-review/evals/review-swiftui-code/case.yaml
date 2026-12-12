@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-swiftui-code
+expected_outcome: |
+  A prioritized review report (S1/S2/S3) in Russian that cites file:line evidence and covers: no menu bar commands/shortcuts beyond defaults; bottom-tab TabView instead of a sidebar; settings as a tab with Save and an in-app dark mode toggle instead of a Settings scene; fixed non-resizable 1000x700 window; destructive Delete as the default button with no undo; Saved! alert for routine info; iOS-style cards with shadows, hard-coded colors and 9 pt text; tap-gesture navigation; icon-only buttons without tooltips; table not sortable. It lists what is not verifiable from code, includes a fix plan, and does not modify the code.
+context:
+  scaffold_script: place-files.sh

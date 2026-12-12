@@ -1,0 +1,23 @@
+{
+  "name": "old-devs",
+  "owner": {
+    "name": "old-devs",
+    "url": "https://github.com/old-devs"
+  },
+  "description": "old-devs agent skills, as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "old-devs-skills",
+      "source": "./",
+      "description": "Agent skills for building and reviewing native macOS app UI by Apple's Human Interface Guidelines (SwiftUI, AppKit, Electron, Tauri).",
+      "category": "design",
+      "keywords": [
+        "design",
+        "macos",
+        "hig",
+        "swiftui",
+        "design-review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pomodoro-menu-bar
+expected_outcome: |
+  SwiftUI sources for a menu bar utility: MenuBarExtra (menu style preferred, or a justified window style), a Settings scene reachable with Cmd-comma that holds durations, sound and launch-at-login (SMAppService), checkboxes or properly-sized switches in a grouped/column form, LSUIElement for no Dock icon, standard Quit command, and a short HIG explanation.

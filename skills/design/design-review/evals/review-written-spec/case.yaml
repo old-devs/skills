@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: review-written-spec
+expected_outcome: |
+  A prioritized review of the written spec in Russian that recommends: sidebar navigation instead of a bottom tab bar; a Settings scene (Command-comma) instead of a settings tab, no Save button, no in-app dark mode toggle; minimal skippable onboarding and in-context permission requests; a new window or sheet instead of a full-screen modal; delete via menu command, Delete key and context menu with undo instead of swipe + confirmation alert; commands in the menu bar and toolbar instead of a floating + button; and states that visual details are not verifiable from a spec. Ideally proposes a menu bar/command table.

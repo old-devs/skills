@@ -1,0 +1,3 @@
+interface:
+  display_name: "macOS HIG"
+  short_description: "Design and build native Mac app UI by Apple's guidelines"

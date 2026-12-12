@@ -1,0 +1,74 @@
+# old-devs skills
+
+Agent skills from old developers who still care how software feels. The first set teaches coding agents to build and review **native macOS app interfaces** by Apple's Human Interface Guidelines, so a "Mac app" stops coming out as an iPhone app in a window or a website in a frame. iOS and websites come next.
+
+The skills are small, composable and plain Markdown. They work in Claude Code, Codex and any harness that reads Agent Skills. Fork them, adapt them, make them yours.
+
+## Installation
+
+The plugin updates itself. The symlink route gives you editable files that a `git pull` keeps current. Pick one per agent, because installing both gives you every skill twice.
+
+<details open>
+<summary><strong>Claude Code</strong></summary>
+
+```bash
+claude plugin marketplace add old-devs/skills
+claude plugin install old-devs-skills@old-devs
+```
+
+Or inside a session: `/plugin marketplace add old-devs/skills`, then `/plugin install old-devs-skills@old-devs`.
+
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```bash
+codex plugin marketplace add old-devs/skills
+codex plugin add old-devs-skills@old-devs
+```
+
+</details>
+
+<details>
+<summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
+
+```bash
+npx skills@latest add old-devs/skills
+```
+
+Or clone the repo and run `scripts/link-skills.sh`, which symlinks every skill into `~/.claude/skills`, `~/.agents/skills` and `$CLAUDE_CONFIG_DIR/skills` (when set).
+
+</details>
+
+## Skills
+
+### Design
+
+#### Model-invoked
+
+Model- or user-reachable: type the name, or the agent reaches for it when a task fits.
+
+- **[macos-hig](./skills/design/macos-hig/SKILL.md)**: Design and build native macOS app UI by Apple's Human Interface Guidelines (macOS 26+, Liquid Glass), SwiftUI and AppKit first, with Electron, Tauri and HTML mockups as a secondary path. Command-first workflow, archetype-based window structure, and references for menus and shortcuts, controls, typography and color, patterns, and implementation. [Docs](./docs/design/macos-hig.md)
+- **[design-review](./skills/design/design-review/SKILL.md)**: Review an app's UI against its platform's guidelines and return prioritized, evidence-backed findings with concrete fixes. Works from code, screenshots, a running app, Figma or a written spec. Covers macOS today; iOS and web are planned. [Docs](./docs/design/design-review.md)
+
+## How the two fit together
+
+```
+build:   macos-hig ──────────────▶ app UI
+review:  design-review ──▶ loads macos-hig ──▶ report ──▶ fix plan ──▶ macos-hig
+```
+
+`design-review` is platform-agnostic: it detects the platform and loads that platform's guideline skill, which supplies the review checklist and review notes. Building and reviewing therefore share one source of truth, and adding iOS or web means adding a guideline skill, not another review skill.
+
+## Sources
+
+The guidance is condensed and paraphrased from Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) (December 2026 edition, macOS 26 and later). Each section of a reference file names the HIG page it came from, so it can be re-checked when Apple updates the guidelines. Swift APIs were verified by type-checking against the macOS 27 SDK. Apple, macOS, SF Symbols and Liquid Glass are trademarks of Apple Inc. This project is not affiliated with Apple.
+
+## Contributing
+
+Repo conventions live in [AGENTS.md](./AGENTS.md). Each skill keeps its test cases in `evals/` in the `claude plugin eval` layout. To run them, from a skill's folder (these are real, billed model runs):
+
+```bash
+claude plugin eval . --allow-tools Write,Edit,Bash --scaffold
+```

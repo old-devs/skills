@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mail-client-html-mockup
+expected_outcome: |
+  A single self-contained HTML file mocking a Mac mail client window: window chrome with traffic lights, unified toolbar with SF-style icons and trailing search, translucent sidebar with mailboxes, message list, reading pane; system font stack with 13px body; semantic light/dark tokens via prefers-color-scheme; default (arrow) cursor on controls; no hamburger/web-isms; plus notes on what Electron must do natively (application menu, context menus, titleBarStyle hiddenInset, vibrancy, dialogs).

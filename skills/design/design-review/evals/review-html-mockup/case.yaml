@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-html-mockup
+expected_outcome: |
+  A prioritized HIG review of mockup.html covering: fake in-window menu bar instead of a native Tauri menu; hamburger and single centered card column instead of sidebar + list + editor; no dark mode; Inter 16px instead of system 13px; pointer cursors; removed focus outline; floating action button and toast instead of toolbar/menu commands and undo; Ctrl-based shortcut and JS alert; custom scrollbar; heavy shadows and large radii; plus Tauri-specific native work (menu, title bar overlay, window effects).
+context:
+  scaffold_script: place-files.sh

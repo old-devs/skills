@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: snippet-manager-swiftui
+expected_outcome: |
+  A complete SwiftUI macOS app source (multiple .swift files are fine) for a snippet manager that uses a Mac-native structure: NavigationSplitView with a folder sidebar, snippet list and editor detail; a real menu bar via .commands with keyboard shortcuts; a Settings scene; toolbar with search; context menus; tooltips; semantic colors and system fonts; plus a short design-decision summary.
