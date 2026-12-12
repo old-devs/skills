@@ -1,0 +1,3 @@
+interface:
+  display_name: "iOS HIG"
+  short_description: "Design and build native iPhone and iPad app UI by Apple's guidelines"

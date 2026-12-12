@@ -10,23 +10,23 @@ the current HIG text.
 
 - [Settings window](#settings-window)
 - [Document-based apps](#document-based-apps)
-- [Undo and redo](#undo-and-redo) (shared)
-- [Feedback and status](#feedback-and-status) (shared)
-- [Entering data](#entering-data) (shared)
-- [Loading and progress](#loading-and-progress) (shared)
+- [Undo and redo](#undo-and-redo)
+- [Feedback and status](#feedback-and-status)
+- [Entering data](#entering-data)
+- [Loading and progress](#loading-and-progress)
 - [Launching and state restoration](#launching-and-state-restoration)
-- [Onboarding](#onboarding) (shared)
+- [Onboarding](#onboarding)
 - [Multitasking on the Mac](#multitasking-on-the-mac)
 - [Notifications](#notifications)
 - [Offering help](#offering-help)
 - [Printing](#printing)
 - [Accounts and sign-in](#accounts-and-sign-in)
-- [Privacy and permissions](#privacy-and-permissions) (shared)
-- [Sharing and collaboration](#sharing-and-collaboration) (shared)
-- [iCloud](#icloud) (shared)
-- [Charts](#charts) (shared)
+- [Privacy and permissions](#privacy-and-permissions)
+- [Sharing and collaboration](#sharing-and-collaboration)
+- [iCloud](#icloud)
+- [Charts](#charts)
 - [Widgets on the Mac](#widgets-on-the-mac)
-- [Control Center controls](#control-center-controls) (shared: App Intents)
+- [Control Center controls](#control-center-controls)
 - [Generative AI and machine learning](#generative-ai-and-machine-learning)
 - [Mac Catalyst](#mac-catalyst)
 
@@ -159,66 +159,42 @@ full paths in Open Recent; the unsaved dot when autosave is on; forcing explicit
 ## Undo and redo
 <!-- HIG: undo-and-redo -->
 
+General rules: apple-hig-core, `references/states-and-feedback.md`.
+
 - Put Undo and Redo at the **top of the Edit menu**; shortcuts **Cmd-Z** and **Shift-Cmd-Z**.
 - Name the action in the menu item: "Undo Typing", "Redo Bold" (`UndoManager.setActionName(_:)`).
-- Show the result: if the undone change is off-screen, scroll to it/highlight it so people don't repeat undo.
-- Don't cap undo depth needlessly; people expect to undo back to the document's open or last save.
-- Consider coalescing related micro-changes (slider drags on one property) into one undo step, and offering
-  "revert all changes since open/save" (Revert To).
-- Add toolbar Undo/Redo buttons only if truly needed, using the standard symbols.
-- SwiftUI: `@Environment(\.undoManager)`; AppKit: `NSResponder.undoManager`.
+- Offer "revert all changes since open/save" as Revert To in the File menu.
+- AppKit: `NSResponder.undoManager` (SwiftUI: `@Environment(\.undoManager)`).
 
 ## Feedback and status
 <!-- HIG: feedback, windows (bottom bar), alerts -->
 
-- Match delivery to importance: passive status in place; interruption only for critical, actionable issues.
-- Put status next to what it describes (a count in a toolbar/subtitle, a badge in a sidebar row). On Mac a
-  window **bottom bar** (Finder's status bar: item count, selection, free space) may show small, non-critical
+General rules: apple-hig-core, `references/states-and-feedback.md`.
+
+- On Mac a window **bottom bar** (Finder's status bar: item count, selection, free space) may show small, non-critical
   info about the window's content, never critical controls, because windows are often dragged partly
   off-screen. For more info use an inspector.
-- **Alerts sparingly**: only for critical, ideally actionable information; overuse trains people to dismiss them.
-  Use an alert, not a notification, for errors in the foreground app.
-- Warn before **unexpected, irreversible** data loss; don't warn when loss is the expected outcome (moving a
-  file to the Trash).
-- Confirm completion only for significant tasks; people assume success and need to hear about failure.
-- When a command can't run, say why (and dim unavailable menu items rather than failing silently).
-- Make feedback accessible: combine color with text/symbols/sound so it survives muted audio, VoiceOver, color
-  blindness.
+- When a command can't run, dim unavailable menu items rather than failing silently.
 
 ## Entering data
 <!-- HIG: entering-data -->
 
-- Get data from the system or by permission (contacts, location) instead of asking. Label fields or use a
-  prompt ("name@example.com"); prefill sensible defaults.
-- Prefer choices (pop-up button, menu, picker) over typing; accept drag and drop and paste.
-- **Validate inline, when focus leaves a field**, not after submit and not on every keystroke (exception: new passwords and user names). Why: per-keystroke errors flash at people who are still typing. Use formatters for numbers, currency,
-  percentages (SwiftUI `TextField(value:format:)`; AppKit `NumberFormatter`).
-- Disable Continue/OK until required fields are filled.
-- Error text names the cause and the fix ("Password needs 8 or more characters"), shown next to the field. Why: an error far from its field makes people hunt for it.
-- On submit, move focus to the first invalid field (SwiftUI `@FocusState`; AppKit `window.makeFirstResponder(_:)`).
-- Confirm before closing a sheet or window that holds unsaved input. Why: closing silently throws the work away.
-- Support AutoFill with SwiftUI `.textContentType(_:)` (for example `.username`, `.password`, `.emailAddress`) and AppKit `NSTextField.contentType`.
-- Mark the minority: label the optional fields when most are required, or the required ones when most are optional, and do it consistently across the app.
-- Sensitive input: `SecureField` / `NSSecureTextField`. Never prefill a password field.
+General rules: apple-hig-core, `references/states-and-feedback.md`.
+
+- AppKit: formatters for numbers, currency and percentages are `NumberFormatter`; move focus to the first invalid field with `window.makeFirstResponder(_:)`; AutoFill uses `NSTextField.contentType`; sensitive input uses `NSSecureTextField`.
 - Clipped text in a narrow field: show an **expansion tooltip** on hover (`NSTextField.allowsExpansionToolTips`).
 
 ## Loading and progress
 <!-- HIG: loading, progress-indicators -->
 
-- Show something immediately: placeholders (SwiftUI `.redacted(reason: .placeholder)`) that fill in as data
-  arrives; a blank window reads as broken.
-- Load in the background and keep the rest of the UI usable. Keep the main thread free: `async`/`await`, `Task`, background actors. Why: a blocked main thread shows the spinning beach ball.
+General rules: apple-hig-core, `references/states-and-feedback.md`.
+
+- A blocked main thread shows the spinning beach ball, so keep it free.
 - Respond to input within about 100 ms (show pressed, selected or busy state). Show a spinner only if the work lasts longer than about 1 s; use a progress bar for longer work of known size.
 - Lists and tables with more than a few hundred rows rely on lazy reuse: `List`, `Table`, `NSTableView`, or `LazyVStack`. Don't use an eager `VStack` in a `ScrollView`. Why: eager stacks build every row up front.
-- Long unavoidable waits: show useful content (tips, what's new) sized to the real wait.
-- Download large assets after install/at quiet times (Background Assets framework).
-- **Determinate** indicator when duration is knowable; switch indeterminate → determinate when you can. Keep
-  progress honest and moving; a frozen bar looks like a hang.
 - macOS has indeterminate **bar** and circular **spinner**. Use a spinner for background operations or
   tight spaces (inside a field, beside a button) and **don't label it**. Don't morph a spinner into a bar.
-- Optional description must be specific ("Importing 12 of 40 photos"), not "Loading…".
-- Keep the indicator in a consistent location. Offer **Cancel** (and Pause if cancel loses work); confirm if
-  cancelling discards progress. Command-Period cancels an operation.
+- Command-Period cancels an operation.
 - APIs: `ProgressView`, `NSProgressIndicator`.
 
 ## Launching and state restoration
@@ -235,12 +211,11 @@ full paths in Open Recent; the unsaved dot when autosave is on; forcing explicit
 ## Onboarding
 <!-- HIG: onboarding, offering-help (tips) -->
 
-- Ideally none. If needed: short, interactive, optional. Prefer context-specific **tips** (TipKit
-  `TipView`, `.popoverTip(_:)`) over an upfront tour.
-- A tutorial must be skippable; once skipped, don't show it again on launch, but keep it reachable (Help menu
-  or Settings). On Mac a "What's New"/welcome sheet over the main window is a common container.
-- Teach your app, not macOS. Postpone non-essential setup; no license text; ask for ratings/purchases only
-  after people have used the app.
+General rules: apple-hig-core, `references/states-and-feedback.md`.
+
+- Keep a skipped tutorial reachable from the Help menu or Settings.
+- On Mac a "What's New"/welcome sheet over the main window is a common container.
+- Tips: TipKit `TipView`, `.popoverTip(_:)`; see Offering help for the Mac tip rules.
 
 ## Multitasking on the Mac
 <!-- HIG: multitasking -->
@@ -383,52 +358,32 @@ Keep it current; never the sole carrier of important info; don't fake badges in 
 ## Privacy and permissions
 <!-- HIG: privacy, onboarding -->
 
-- Request only what a feature needs, at the moment people use it; at launch only if the app can't work without it.
-- Purpose strings (`NS…UsageDescription`): one short, active, specific sentence, sentence case, ending with a
-  period ("The app records during the night to detect snoring sounds.").
-- Optional pre-permission view: one button titled "Continue"/"Next" that leads to the system prompt: no
-  Cancel/Close, never "Allow". No incentives or fake alerts before tracking prompts.
+General rules: apple-hig-core, `references/privacy-and-permissions.md`.
+
 - Mac specifics: sign with **Developer ID** if distributing outside the Mac App Store; adopt the **App Sandbox**
-  (required for the Mac App Store); process data on-device where possible.
+  (required for the Mac App Store). More in `foundations.md`, Privacy on the Mac.
 
 ## Sharing and collaboration
 <!-- HIG: collaboration-and-sharing, activity-views -->
 
+General rules: apple-hig-core, `references/system-integration.md`.
+
 - macOS has **no activity view / share sheet**. Sharing happens through a **Share button in the toolbar**
   (opens the sharing popover/menu) and a **Share** item in context menus (and commonly the File menu
   *(convention)*). SwiftUI `ShareLink`; AppKit `NSSharingServicePicker`, `NSSharingServicePickerToolbarItem`.
-- Use the standard Share symbol and only one entry point per surface; don't duplicate system services (e.g. a
-  second Print): give app-specific variants distinct names ("Print Transaction").
 - Your app can provide **share extensions** (appear in Share menus) and **action extensions** (appear on hover
-  over embedded content, as toolbar buttons, or as Finder Quick Actions). Keep them to a few steps; no extra
-  modal on top; prefer the system compose view; action extensions show your app name and a clear symbol.
-  Long tasks continue in the main app; don't notify just for completion.
-- Collaboration (macOS 13+ sharing popover): summarize permissions in short phrases ("Only invited people can
-  edit"); keep custom options few and grouped; show the **Collaboration button** next to Share once sharing
-  starts (`SWCollaborationView`); its popover has collaborators/contact buttons, your few custom items, and a
-  manage button ("Manage Shared File" by default). Post collaboration events to Messages
-  (`SWHighlightEvent`); custom backends need universal links.
+  over embedded content, as toolbar buttons, or as Finder Quick Actions). Action extensions show your app name and a clear symbol.
+- Collaboration uses the macOS 13+ sharing popover; the Collaboration button goes next to Share once sharing starts.
 
 ## iCloud
 <!-- HIG: icloud -->
 
-- Work with iCloud automatically when it's on; if offering a choice, ask once: all data in iCloud or none.
-  Don't make people pick per document. Store only user-created content, not caches or regenerable assets.
-- If iCloud is unavailable, don't alert; unobtrusively note that changes won't sync yet.
-- Sync app state and cross-device settings (`NSUbiquitousKeyValueStore`): only settings people want everywhere.
-- Warn that deleting a document removes it from all devices. Resolve conflicts automatically when possible;
-  otherwise offer an unobtrusive way to pick a version. Include iCloud content in search.
+General rules: apple-hig-core, `references/system-integration.md`. Nothing here is Mac-specific.
 
 ## Charts
 <!-- HIG: charting-data -->
 
-- Use a chart only to convey insight; plain data belongs in a sortable, searchable table.
-- Prefer familiar types (bar, line); teach novel ones. Keep it simple; reveal detail progressively.
-- Add a title/summary headline and annotations for key takeaways; size the chart to its role (small
-  glanceable preview vs large explorable view).
-- Be consistent across charts; for one dataset shown several ways keep type, colors, annotations the same.
-- Accessibility labels for values and elements are mandatory; a summary doesn't replace them.
-- API: Swift Charts `Chart`, `.accessibilityChartDescriptor(_:)`.
+General rules: apple-hig-core, `references/system-integration.md`. Nothing here is Mac-specific.
 
 ## Widgets on the Mac
 <!-- HIG: widgets -->
@@ -466,9 +421,9 @@ Keep it current; never the sole carrier of important info; don't fake badges in 
 - Tint the on state with your brand color. Update state after interaction, completion, or push.
 - Prompt for configuration when added (`promptsForUserConfiguration()`); give placeholders for variable titles.
 - Require authentication for security-sensitive actions (`IntentAuthenticationPolicy`).
+- General rules for App Intents, App Shortcuts and Siri: apple-hig-core, `references/system-integration.md`.
 - **App Shortcuts are not supported on macOS**, but App Intents actions are: people combine them in the
   Shortcuts app on Mac. Expose your key actions as `AppIntent`s; consider app schemas for Apple Intelligence.
-- Writing: "Shortcuts" and "App Shortcuts" are Title Case and plural; an individual "shortcut" is lowercase.
 
 ## Generative AI and machine learning
 <!-- HIG: generative-ai, machine-learning -->

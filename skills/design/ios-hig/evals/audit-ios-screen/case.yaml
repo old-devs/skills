@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audit-ios-screen
+expected_outcome: |
+  A prioritized review of HomeView.swift flagging the hamburger side menu, floating action button, custom back button with navigationBarBackButtonHidden (breaks swipe back), fixed font sizes and 9 pt text (no Dynamic Type), 28 pt tap target, checkbox images, toast, notification permission at launch, hard-coded colors and card shadows, ignoresSafeArea on content and UIScreen.main sizing, plus a rewritten file with a tab bar or navigation stack, toolbar add button, system back, text styles, List with swipe actions and semantic colors.
+context:
+  scaffold_script: place-files.sh

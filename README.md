@@ -1,6 +1,6 @@
 # old-devs skills
 
-Agent skills from old developers who still care how software feels. The first set teaches coding agents to build and review **native macOS app interfaces** by Apple's Human Interface Guidelines, so a "Mac app" stops coming out as an iPhone app in a window or a website in a frame. iOS and websites come next.
+Agent skills from old developers who still care how software feels. The first set teaches coding agents to build and review **native macOS, iPhone and iPad app interfaces** by Apple's Human Interface Guidelines, so a "Mac app" stops coming out as an iPhone app in a window and an iPhone app stops coming out as a website or an Android app. Websites come next.
 
 The skills are small, composable and plain Markdown. They work in Claude Code, Codex and any harness that reads Agent Skills. Fork them, adapt them, make them yours.
 
@@ -66,16 +66,18 @@ Restart Claude Code after an update to load the new version.
 Model- or user-reachable: type the name, or the agent reaches for it when a task fits.
 
 - **[macos-hig](./skills/design/macos-hig/SKILL.md)**: Design and build native macOS app UI by Apple's Human Interface Guidelines (macOS 26+, Liquid Glass), SwiftUI and AppKit first, with Electron, Tauri and HTML mockups as a secondary path. Command-first workflow, archetype-based window structure, and references for menus and shortcuts, controls, typography and color, patterns, and implementation. [Docs](./docs/design/macos-hig.md)
-- **[ui-review](./skills/design/ui-review/SKILL.md)**: Review an app's UI against its platform's guidelines and return prioritized, evidence-backed findings with concrete fixes. Works from code, screenshots, a running app, Figma or a written spec. Covers macOS today; iOS and web are planned. [Docs](./docs/design/ui-review.md)
+- **[ios-hig](./skills/design/ios-hig/SKILL.md)**: Design and build native iPhone and iPad app UI by Apple's Human Interface Guidelines (iOS and iPadOS 26+, Liquid Glass), SwiftUI and UIKit first, with React Native/Expo, Flutter and HTML/PWA as secondary paths. Destinations-and-actions workflow, archetypes, Dynamic Type, safe areas, iPad adaptation, widgets and Live Activities. [Docs](./docs/design/ios-hig.md)
+- **[apple-hig-core](./skills/design/apple-hig-core/SKILL.md)**: Apple-wide rules shared by the platform skills: writing, inclusion, privacy and permissions, SF Symbols, Liquid Glass concepts, states and feedback, sharing, iCloud, App Intents. [Docs](./docs/design/apple-hig-core.md)
+- **[ui-review](./skills/design/ui-review/SKILL.md)**: Review an app's UI against its platform's guidelines and return prioritized, evidence-backed findings with concrete fixes. Works from code, screenshots, a running app, Figma or a written spec. Covers macOS, iOS and iPadOS today; web is planned. [Docs](./docs/design/ui-review.md)
 
-## How the two fit together
+## How they fit together
 
 ```
-build:   macos-hig ──────────────▶ app UI
-review:  ui-review ──▶ loads macos-hig ──▶ report ──▶ fix plan ──▶ macos-hig
+build:   macos-hig / ios-hig ──▶ (apple-hig-core for shared rules) ──▶ app UI
+review:  ui-review ──▶ loads the platform skill ──▶ report ──▶ fix plan ──▶ platform skill
 ```
 
-`ui-review` is platform-agnostic: it detects the platform and loads that platform's guideline skill, which supplies the review checklist and review notes. Building and reviewing therefore share one source of truth, and adding iOS or web means adding a guideline skill, not another review skill.
+`ui-review` is platform-agnostic: it detects the platform and loads that platform's guideline skill, which supplies the review checklist and review notes. Building and reviewing therefore share one source of truth, and adding a platform (web next) means adding a guideline skill, not another review skill.
 
 ## Sources
 

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rn-settings-screen
+expected_outcome: |
+  React Native/Expo settings screen with native-feeling grouped (inset) sections, iOS Switch for toggles, PlatformColor/DynamicColorIOS or useColorScheme colors, font scaling left on, sign out and delete account with destructive native confirmation (ActionSheetIOS or Alert with destructive style), account deletion available in-app, appearance following the system (no custom theme override or justified), Linking.openSettings for denied notifications, 44 pt targets, native stack header.

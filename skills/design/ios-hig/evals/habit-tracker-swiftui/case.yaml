@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: habit-tracker-swiftui
+expected_outcome: |
+  SwiftUI universal app: tab-based or hierarchical structure with an iPad sidebar/split view, Dynamic Type text styles, semantic colors, swipe actions and context menus for habits, destructive delete with role and undo, notification permission requested when reminders are enabled (not at launch), empty states, accessibility labels, haptic on completion, and an ios-ui.md decisions file.

@@ -1,11 +1,11 @@
 ---
 name: ui-review
-description: Review an app's interface against its platform's design guidelines and return a prioritized, evidence-backed report with concrete fixes. Today it covers native macOS apps (Apple's Human Interface Guidelines, macOS 26 and later) built with SwiftUI, AppKit, Electron or Tauri, and it reviews code, screenshots, a running app, Figma frames, HTML mockups or a written UI spec. Use it whenever the user asks to review, audit, critique or sanity-check the design or UX of an app, asks whether a UI follows the HIG or "feels native", wants a pre-release design pass, or pastes a screenshot and asks what's wrong, e.g. "review my settings window", "is this mac-like enough?". Requests in any language count. To build new UI, use the platform's guideline skill (macos-hig) instead.
+description: Review an app's interface against its platform's design guidelines and return a prioritized, evidence-backed report with concrete fixes. Today it covers native macOS apps (SwiftUI, AppKit, Electron, Tauri) and iPhone and iPad apps (SwiftUI, UIKit, React Native, Flutter, PWA) by Apple's Human Interface Guidelines, and it reviews code, screenshots, a running app, Figma frames, HTML mockups or a written UI spec. Use it whenever the user asks to review, audit, critique or sanity-check the design or UX of an app, asks whether a UI follows the HIG or "feels native", wants a pre-release design pass, or pastes a screenshot and asks what's wrong, e.g. "review my settings window", "is this mac-like enough?", "does this iPhone screen follow the HIG?". Requests in any language count. To build new UI, use the platform's guideline skill (macos-hig, ios-hig) instead.
 ---
 
 # UI review
 
-Review an interface the way an experienced platform designer would: find what breaks the platform's conventions, explain why it matters to the people who use that platform every day, and give a fix concrete enough to apply. The guidelines live in the platform skills (today `macos-hig`). This skill owns the review discipline: scope, evidence, severity and the report.
+Review an interface the way an experienced platform designer would: find what breaks the platform's conventions, explain why it matters to the people who use that platform every day, and give a fix concrete enough to apply. The guidelines live in the platform skills (today `macos-hig` and `ios-hig`). This skill owns the review discipline: scope, evidence, severity and the report.
 
 A good review is **evidence-backed** (every finding points at something visible in the input), **prioritized** (the few things that break platform habits come before polish) and **actionable** (each finding has a fix, in code when the input is code). Forty equal-weight nitpicks, or problems the reviewer can't actually see, are worse than no review.
 
@@ -13,9 +13,16 @@ A good review is **evidence-backed** (every finding points at something visible 
 
 ### 1. Detect the platform and load its guidelines
 
-Decide the platform from the input: Swift with `NSWindow`, `NSApplication`, `MenuBarExtra`, `.commands` or a macOS deployment target, Electron or Tauri apps for the Mac, or screenshots of Mac windows mean **macOS**. Then:
+Decide the platform from the input, then call the Skill tool with its guideline skill:
 
-1. Call the Skill tool with "macos-hig".
+| Signals in the input | Platform | Skill |
+|---|---|---|
+| `NSWindow`, `NSApplication`, `MenuBarExtra`, `.commands`, `Settings` scene, macOS deployment target; Electron or Tauri desktop apps; screenshots of Mac windows | macOS | "macos-hig" |
+| `UIKit`, `UIApplication`, `UIViewController`, `TabView` with `Tab`, `.navigationBarTitleDisplayMode`, `.sheet` with detents, an iOS or iPadOS deployment target; React Native, Expo or Flutter mobile apps; mobile web or PWA; screenshots of iPhone or iPad screens | iOS and iPadOS | "ios-hig" |
+
+A multiplatform SwiftUI codebase is reviewed per platform it ships on. Then:
+
+1. Call the Skill tool with the platform's skill.
 2. Read that skill's `references/review-checklist.md` (the passes, item by item) and `references/review-notes.md` (severity examples, usual questions, and evidence recipes for each input type). Open other references of the platform skill only when a pass needs the exact rule; search them with `rg -n`.
 
 If the input is for a platform no installed guideline skill covers, say so and review only against the platform-neutral parts of this skill (evidence, severity, report), labelled as such. If a review spans platforms, load each platform skill and run the passes separately.
@@ -23,7 +30,7 @@ If the input is for a platform no installed guideline skill covers, say so and r
 ### 2. Establish scope, intent and evidence
 
 - **Scope:** what is under review (whole app, one window, one flow), the stack, the archetype, and the minimum OS version. Ask only if the input can't tell you.
-- **Intent:** if the project has a decisions file (`docs/mac-ui.md` for Mac apps), read it. Departures it lists are intent: raise them as questions, not findings. Its command table is the expected set.
+- **Intent:** if the project has a decisions file (`docs/mac-ui.md` for Mac apps, `docs/ios-ui.md` for iPhone and iPad apps), read it. Departures it lists are intent: raise them as questions, not findings. Its command or actions table is the expected set.
 - **Evidence:** follow the platform's recipes for each input type, and the general rules in `references/gathering-evidence.md`. Audit scripts and checklists produce candidates; confirm each one against the input before reporting it.
 
 ### 3. Run the passes in order

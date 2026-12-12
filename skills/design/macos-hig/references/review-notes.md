@@ -44,6 +44,8 @@ Code shows structure and commands precisely, and visuals only indirectly.
 
 Mark rendering-dependent findings (contrast, density, alignment) as "likely" unless a screenshot or a run confirms them.
 
+For hard-coded color pairs (text on a custom background), compute the WCAG contrast ratio from the RGB values and report the number (for example "white on #FF6B35 is about 2.9:1, below 4.5:1"); a measured ratio turns a "likely" contrast finding into a confirmed one.
+
 ## Evidence: screenshots
 
 - Retina screenshots are @2x: 13 pt body text is about 26 px from ascender to descender, and the traffic-light buttons are about 12 pt (24 px) across. Rows or controls far larger than the traffic lights suggest iOS sizing.

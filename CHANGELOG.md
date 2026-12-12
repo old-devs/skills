@@ -10,6 +10,17 @@ Add entries under **Unreleased** as you work; `scripts/release.sh` turns that se
 
 ## [Unreleased]
 
+### Added
+
+- `ios-hig`: design and build native iPhone and iPad app UI by Apple's Human Interface Guidelines (iOS and iPadOS 26 and later, Liquid Glass). Destinations-and-actions workflow, archetypes, impact ladder, the `docs/ios-ui.md` decisions file, references for navigation and structure, controls, foundations (Dynamic Type, safe areas, colors), input and system features (gestures, haptics, iPad keyboard, pointer and Pencil, widgets, Live Activities, notifications), patterns, SwiftUI app structure and API map, React Native/Expo, Flutter and HTML/PWA, plus `scripts/audit_ios_ui.py`.
+- `apple-hig-core`: Apple-wide rules shared by the platform skills (writing and inclusion, privacy and permissions, SF Symbols, materials and Liquid Glass, states and feedback, system integration).
+
+### Changed
+
+- `ui-review` detects iOS and iPadOS input and loads `ios-hig`.
+- `macos-hig` moved its Apple-wide sections to `apple-hig-core` and loads it for those rules; Mac-specific facts stay in `macos-hig`.
+- Audits started from `macos-hig` or `ios-hig` now use ui-review's report format (S1/S2/S3 with `file:line` citations), and review notes ask for measured contrast ratios for hard-coded colors.
+
 ## [0.2.0] - 2026-12-12
 
 ### Changed

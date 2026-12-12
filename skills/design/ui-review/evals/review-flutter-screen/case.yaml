@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-flutter-screen
+expected_outcome: |
+  A prioritized iOS review (platform detected as iOS from a Flutter app shipping to iPhone) flagging the Drawer navigation, FloatingActionButton, SnackBar-only feedback, TextScaler.noScaling disabling Dynamic Type, MaterialApp/Material widgets and Roboto instead of Cupertino/adaptive and the system font, Checkbox, 16 pt icon button and 10 pt text, delete without undo, Material AlertDialog for input, all-caps title, card elevation; with S1/S2/S3 grouping, line citations, a Not verified section and a fix plan with Cupertino equivalents.
+context:
+  scaffold_script: place-files.sh

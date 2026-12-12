@@ -1,0 +1,3 @@
+interface:
+  display_name: "Apple HIG Core"
+  short_description: "Apple-wide design rules shared by macOS and iOS skills"

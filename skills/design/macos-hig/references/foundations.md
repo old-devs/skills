@@ -4,20 +4,20 @@ Look-up sheet for the visual layer of a Mac app (macOS 26, Liquid Glass): materi
 
 ## Contents
 - [Principles in one screen](#principles-in-one-screen)
-- [Liquid Glass and materials](#liquid-glass-and-materials) (shared)
+- [Liquid Glass and materials](#liquid-glass-and-materials)
 - [Layout](#layout)
 - [Typography](#typography)
 - [Color](#color)
 - [Dark Mode and desktop tinting](#dark-mode-and-desktop-tinting)
 - [Images and resolution](#images-and-resolution)
-- [SF Symbols and interface icons](#sf-symbols-and-interface-icons) (shared)
+- [SF Symbols and interface icons](#sf-symbols-and-interface-icons)
 - [App icons and document icons](#app-icons-and-document-icons)
 - [Motion](#motion)
-- [Writing and capitalization](#writing-and-capitalization) (shared)
+- [Writing and capitalization](#writing-and-capitalization)
 - [Branding](#branding)
 - [Accessibility](#accessibility)
-- [Inclusion and right-to-left](#inclusion-and-right-to-left) (shared)
-- [Privacy on the Mac](#privacy-on-the-mac) (shared)
+- [Inclusion and right-to-left](#inclusion-and-right-to-left)
+- [Privacy on the Mac](#privacy-on-the-mac)
 
 ## Principles in one screen
 <!-- HIG: design-principles -->
@@ -28,48 +28,14 @@ Apple names eight principles. Use them to break ties between design options:
 - **Craft** (deliberate visuals, motion, wording and sound; prototype and test in real use) and **Delight** (choose the emotion you want; never decoration that gets in the way of the task).
 
 ## Liquid Glass and materials
-<!-- HIG: materials, color, layout -->
-There are two kinds of material:
-- **Liquid Glass**: the *functional layer* that floats above content. It holds toolbars, sidebars, popovers, alerts and other controls.
-- **Standard materials**: blur, vibrancy and blending. They structure the *content layer* beneath the glass.
-
-**What goes where**
-
-| Layer | Contents | Material |
-|---|---|---|
-| Functional (glass) | Toolbars and toolbar items, sidebars, popovers, alerts, sheets' controls, prominent buttons | Liquid Glass (system components adopt it automatically) |
-| Content | Lists, documents, canvases, app backgrounds, cards | Standard materials or opaque colors, never Liquid Glass |
-| Exception | Sliders and toggles in content | Take on glass only *while being manipulated* |
-
-Rules:
-- **Keep Liquid Glass out of the content layer.** Glass marks things as interactive. Glass in the content layer muddles the hierarchy.
-- **Apply custom glass sparingly.** Use `glassEffect(_:in:)` only on the most important custom controls. Overuse pulls attention away from content. Standard components already get glass.
-- **Variants:** `Glass.regular` blurs the backdrop and adjusts its luminosity. It is the default, and you should use it wherever there is text or the backdrop is busy: alerts, sidebars, popovers. `Glass.clear` is highly translucent. Use it only over rich media (photos, video). When the media under clear glass is bright, add a **35% opacity dark dimming layer**. Skip the dimming layer if the content is already dark, or if you use AVKit playback controls, which bring their own.
-- Glass looks different under Reduce Transparency, Increase Contrast, and the user's chosen Liquid Glass look. Test all three.
-- Small glass elements (toolbars) switch between light and dark based on the content underneath. Their symbols and text stay monochrome: dark over light content, light over dark content. Large glass elements (sidebars) are more opaque so they stay legible.
-- **Separate controls from content with glass and scroll edge effects, not with solid or semi-opaque bars** (`scrollEdgeEffectStyle(_:for:)`). Extend full-window background content *under* sidebars, toolbars and inspectors. When a sidebar or inspector would cover an important part of a hero image, use `backgroundExtensionEffect()`. It mirrors and blurs the image under the adjacent panel.
+<!-- HIG: materials -->
+General rules: apple-hig-core, `references/materials-and-liquid-glass.md`.
 
 **Standard materials on macOS**
-- Pick a material by its **semantic purpose**, not by the color it appears to produce. System settings change how materials look.
 - AppKit: `NSVisualEffectView` with a `.material`. The named purposes are `.titlebar`, `.selection`, `.menu`, `.popover`, `.sidebar`, `.headerView`, `.sheet`, `.windowBackground`, `.hudWindow`, `.fullScreenUI`, `.toolTip`, `.contentBackground`, `.underWindowBackground` and `.underPageBackground`. (The HIG links the enum without listing it. These are the AppKit cases.) SwiftUI: `Material` (`.ultraThin`, `.thin`, `.regular`, `.thick`) through `.background(.regularMaterial)`.
 - **Blending modes** (`NSVisualEffectView.BlendingMode`): `.behindWindow` blurs the desktop and other windows behind yours, as sidebars do. `.withinWindow` blurs your own content behind the view, as title bars and overlays do.
-- Thicker materials are more opaque and give better contrast for text and fine detail. Thinner materials are more translucent and keep context visible.
-- **Put vibrant colors on top of materials.** Use system label and fill colors so the system can apply vibrancy. A fixed gray such as `systemGray3` gets lost on a material.
 - **Allow vibrancy deliberately in custom views.** System controls apply it depending on context. Test where vibrancy helps.
 - Inactive windows drop vibrancy and look subdued. Don't fight that state.
-
-**Liquid Glass color**
-- Glass has no color of its own; it picks up the content behind it. You can tint it like stained glass. Reserve tint for the **one** primary action or a status. On a primary action, tint the **background**, not the symbol or text. The system does this for prominent buttons such as Done.
-- Never tint several controls in the same bar.
-- If the content is colorful, keep toolbar labels monochrome or choose an accent color that stands well apart from the content. In apps that are mostly monochrome, the brand color makes a good accent.
-- Make sure the resting state is legible. For example, the top of a scroll view must not put similar colors under the controls.
-
-Avoid:
-- Glass on cards, list rows, or the window background.
-- Solid color bars behind toolbars.
-- Tint on every toolbar button.
-- Clear glass over plain UI.
-- Choosing a material because of its tint.
 
 ## Layout
 <!-- HIG: layout, windows, going-full-screen, accessibility -->
@@ -275,74 +241,10 @@ Avoid:
 - Formats: de-interlaced PNG for bitmap or raster art, and an 8-bit palette PNG when you don't need 24-bit color. Use JPEG (optimized) or HEIC for photos. Use PDF or SVG for flat icons, interface icons and any flat art that has to scale.
 
 ## SF Symbols and interface icons
-<!-- HIG: sf-symbols, icons, right-to-left -->
-**Interface icons (glyphs)**
-- Keep them simple, use familiar metaphors, and give one concept per icon. Keep size, detail level, stroke weight and perspective consistent across the app. Adjust dimensions per icon so they *look* the same size.
-- **Match the icon weight to adjacent text** unless you mean to emphasize one of them.
-- Center asymmetric glyphs **optically**: add padding to the asset, then center the asset geometrically.
-- Don't draw selected states for toolbar, tab or button icons; the system handles them.
-- Use text inside a glyph only when it's essential, such as formatting icons, and localize it. Provide RTL versions of text-like glyphs.
-- Make custom icons as **PDF or SVG vectors**, or as custom SF Symbols. Give each one an accessibility label. Never reproduce Apple hardware; use Apple Design Resources or product symbols.
+<!-- HIG: sf-symbols -->
+General rules: apple-hig-core, `references/sf-symbols.md`.
 
-**Standard symbols for common actions**
-
-| Action | Symbol | Action | Symbol |
-|---|---|---|---|
-| Cut | `scissors` | Copy | `document.on.document` |
-| Paste | `document.on.clipboard` | Done / Save | `checkmark` |
-| Cancel / Close / Deselect | `xmark` | Delete | `trash` |
-| Undo / Redo | `arrow.uturn.backward` / `.forward` | Compose | `square.and.pencil` |
-| Duplicate | `plus.square.on.square` | Rename | `pencil` |
-| Move to / Folder | `folder` | Attach | `paperclip` |
-| Add | `plus` | More | `ellipsis` |
-| Select | `checkmark.circle` | Search | `magnifyingglass` |
-| Find (and Replace, Next, Previous, Use Selection for Find) | `text.page.badge.magnifyingglass` | Filter | `line.3.horizontal.decrease` |
-| Share / Export | `square.and.arrow.up` | Print | `printer` |
-| Account / User / Profile | `person.crop.circle` | Like / Dislike | `hand.thumbsup` / `hand.thumbsdown` |
-| Bring to Front / Send to Back | `square.3.layers.3d.top.filled` / `.bottom.filled` | Bring Forward / Send Backward | `square.2.layers.3d.top.filled` / `.bottom.filled` |
-| Bold / Italic / Underline | `bold` / `italic` / `underline` | Superscript / Subscript | `textformat.superscript` / `.subscript` |
-| Align Left / Center / Justified / Align Right | `text.alignleft` / `text.aligncenter` / `text.justify` / `text.alignright` | Alarm / Archive / Calendar | `alarm` / `archivebox` / `calendar` |
-
-**Rendering modes** (`.symbolRenderingMode(_:)`; AppKit `NSImage.SymbolConfiguration`). Symbol paths sit on primary, secondary and tertiary layers.
-- **Monochrome**: one color for all layers.
-- **Hierarchical**: one color at a different opacity per layer. Use this for depth.
-- **Palette**: one color per layer. With 2 colors on a 3-layer symbol, the secondary and tertiary layers share a color.
-- **Multicolor**: intrinsic colors that carry meaning (green `leaf`, red `trash.slash`).
-- The automatic setting picks the symbol's preferred mode. Verify legibility at your size and on your background. Use system colors so symbols adapt to vibrancy, Dark Mode and accessibility settings.
-- **Gradients** (SF Symbols 7+): a linear gradient generated from one source color. They work in every mode and look best at large sizes.
-
-**Variable color**: shows a value from 0 to 100% by coloring layers past thresholds (for example `speaker.wave.3` showing volume). Use it for *change* (capacity, signal strength), never for depth. Layers that don't change, such as the speaker body, opt out.
-
-**Weights and scales**: there are 9 weights, Ultralight to Black, matching SF font weights. Give symbols the **same weight as the adjacent text**. There are 3 scales relative to SF cap height: small, medium (default) and large. Use them to adjust emphasis without breaking the weight match (`.imageScale(_:)`, `NSImage.SymbolConfiguration(pointSize:weight:scale:)`). Symbols placed in text styles follow the text size.
-
-**Variants**: outline is the default and suits toolbars, lists and anything next to text. Fill gives emphasis and selection. Slash means unavailable. Enclosed variants (circle, square) read better at small sizes. Containers often choose the variant for you: toolbars use outline (`.symbolVariant(_:)`). Language-specific variants (Latin, Arabic, Hebrew, Hindi, Thai, CJK, Cyrillic, Devanagari, and more) switch automatically with the system language.
-
-**Animations** (`.symbolEffect(_:)`, `SymbolEffect`; SF Symbols 5+; they work in all modes, weights and scales, and on custom symbols)
-
-| Effect | Use |
-|---|---|
-| Appear / Disappear | Symbol emerges or recedes |
-| Bounce | One elastic bounce (plays once by default) to confirm an action or prompt for one |
-| Scale | Persistent size change to show selection or a choice |
-| Pulse | Opacity pulse on annotated layers, for ongoing activity |
-| Variable color | Cumulative or iterative layer opacity, for progress or activity (connecting, broadcasting); options include autoreverse and hiding inactive layers. Closed-loop symbols loop seamlessly; open-loop symbols don't |
-| Replace | Swap symbols: down-up (state change), up-up (forward progression), off-up (emphasize the next state) |
-| Magic Replace | Default replace between related shapes (slash draws on or off, badges change). Falls back to down-up |
-| Wiggle | Directional shake to highlight something easily overlooked |
-| Breathe | Opacity *and* size change for ongoing status (recording) |
-| Rotate | Whole symbol or one layer (fan blades) rotates to show progress |
-| Draw On / Draw Off (SF Symbols 7+) | Draws along guide points, all layers at once, staggered or one by one, for progress or direction |
-
-Animate symbols sparingly and only with a clear purpose. Match the app's tone.
-
-**Custom symbols**: start from an exported template of a similar symbol. Match the system's detail, weight, alignment and perspective. Annotate layers for each rendering mode. Use negative side margins named like `left-margin-Regular-M` for optical alignment of badged symbols. Draw whole shapes and use erase layers rather than cutouts so animations work. Build badges and enclosures with the component library. Provide accessibility labels. Apple product symbols can't be modified, and SF Symbols must never appear in app icons or logos.
-
-Avoid:
-- Mixing icon weights and styles.
-- Bitmap glyphs.
-- Using variable color for hierarchy.
-- Piling animations on one view.
-- Flipping symbols by hand when RTL variants exist.
+- AppKit sets the rendering mode and the weight and scale through `NSImage.SymbolConfiguration`, including `NSImage.SymbolConfiguration(pointSize:weight:scale:)` (SwiftUI: `.symbolRenderingMode(_:)`, `.imageScale(_:)`).
 
 ## App icons and document icons
 <!-- HIG: app-icons, icons, images -->
@@ -398,18 +300,10 @@ Avoid:
 - Avoid fast-moving and blinking effects. If you play video, honor Dim Flashing Lights. Games should hold a steady **30–60 fps** and offer power and performance options.
 
 ## Writing and capitalization
-<!-- HIG: writing, inclusion, menus, buttons, alerts, lists-and-tables, privacy -->
-**Voice and tone**
-- Pick one voice and a fixed glossary of terms, and keep them consistent. Adapt the tone to the situation: plain and direct for errors, warm for achievements. Keep copy short and read it aloud.
-- **Be action-oriented:** label buttons with verbs. For example, use "Send", not "Let's do it!". Write descriptive link text instead of "Click here".
-- **Use the Mac's input words:** "click", "choose" (menu items), "press" (keys). Say "tap" only for touch contexts.
-- **Pronouns:** address people as *you*. Use *my*/*your* sparingly ("Favorites", not "Your Favorites"). Don't call people "the user". **Avoid *we*:** write "Unable to load content", not "We're having trouble…".
-- **Errors:** prevent them first. When you show one, put it next to the problem, don't blame the person, and say how to fix it: "Choose a password with at least 8 characters", not "Invalid password". No "Oops!".
-- **Empty states:** say what to do next and offer a button. Don't hide crucial information there, because empty states go away.
-- **Settings labels:** describe what the *on* state does. Link directly to the relevant setting rather than describing where it is.
-- **Text fields:** label each one and use placeholder hints ("name@example.com"). Show errors beside the field.
-- **Multistep flows:** start with "Get Started", move on with "Continue" or "Next" (pick one and stick to it), and finish with "Done".
-- Write inclusively: plain words, no jargon unless defined, no idioms, little humor (it doesn't translate), no unnecessary gender.
+<!-- HIG: writing, menus, buttons, alerts, lists-and-tables -->
+General rules (voice, tone, errors, empty states, ellipsis, alert button wording): apple-hig-core, `references/writing-and-inclusion.md`.
+
+**Mac input words:** use "click", "choose" (menu items), "press" (keys). Say "tap" only for touch contexts.
 
 **Capitalization and punctuation on macOS**
 
@@ -422,9 +316,6 @@ Avoid:
 | Box (group) titles | Sentence case, no ending punctuation. In a settings pane, end with a colon |
 | Alert title | Sentence case with ending punctuation if it's a full sentence; title case with no punctuation if it's a fragment. Wrap to at most 2 lines |
 | Alert informative text, notifications, purpose strings, help text | Sentence case, complete sentences, ending period |
-| **Ellipsis (…)** | Append to a menu item or button that needs more input before it can complete, such as one that opens a dialog, window or panel: "Save As…", "Print…", "Edit…". Use the single ellipsis character, not three periods |
-
-Alert buttons: use specific verbs ("Delete", "Erase"). Use "OK" only in purely informational alerts, and never "Yes" or "No". Always label the cancel button "Cancel".
 
 ## Branding
 <!-- HIG: branding -->
@@ -469,40 +360,18 @@ Alert buttons: use specific verbs ("Delete", "Erase"). Use "OK" only in purely i
 
 ## Inclusion and right-to-left
 <!-- HIG: inclusion, right-to-left -->
-**Inclusion**
-- Address people as *you*. Reserve *we*/*our* for the company. Define technical terms and replace idioms with plain words.
-- Avoid gendered copy ("Subscribers can post recipes", not "his or her"). Use non-gendered figures (`person`, `person.3`, `figure.*` symbols). Ask for gender only when required, and then offer options like nonbinary, self-identify and decline to state.
-- Show a diversity of people and relatable settings, and avoid stereotypes. Security questions shouldn't assume life experiences such as college or a car.
-- Remember that disability is a spectrum and can be temporary or situational. Write people-first.
-- Internationalize from the start: locale formats for dates, numbers and currency, translated resources. Check what colors mean in each locale.
-
-**Right-to-left (Arabic, Hebrew)**
-- System components flip automatically. Use leading/trailing constraints and `.environment(\.layoutDirection)` previews to check.
-- Text: 1- and 2-line blocks follow the interface direction. **Paragraphs of 3 or more lines align by their own language.** Every item in a list shares one alignment.
-- Numbers: never reverse the digits within a number. Do reverse sequences that show progress or order (rating scales, slider labels). Arabic may use Western or Eastern Arabic numerals depending on region.
-- **Flip** sliders and progress bars along with their end-cap icons, back/forward and next/previous controls, icons that represent text or reading direction, and icons that show forward/backward motion (speaker waves).
-- **Don't flip** controls that point to a real direction or screen area, photos and illustrations (make a new version if meaning depends on direction), logos, universal marks like the checkmark, real-world objects like clocks, or right-handed tools.
-- Flip complex icons component by component. Slashes stay as `\`. Move badges if balance or meaning requires it, and keep tools in their handed orientation.
-- Next to all-caps Latin text, Arabic and Hebrew look small. Increase them by about **2 pt** to balance.
-- Use SF Symbols' RTL and localized variants. Set the directionality of custom symbols.
+General rules: apple-hig-core, `references/writing-and-inclusion.md`. Nothing here is Mac-specific.
 
 ## Privacy on the Mac
-<!-- HIG: privacy, design-principles -->
-- **Request only what a feature needs, and ask only when the feature is used.** Ask at launch only if the app can't function without the permission. Make each request as narrow as possible.
-- Protected items include personal data (location, health, financial, contacts), user content (mail, messages, calendars, photos, audio, video), protected resources (Bluetooth, local network, Wi-Fi, home automation), the camera and microphone, and the advertising identifier. People review and change their choices in System Settings > Privacy & Security.
-- **Purpose strings** (Info.plist usage descriptions): one short, complete, active sentence in sentence case with a period that says how and why. Good: "The app records during the night to detect snoring sounds." Bad: "Microphone access is needed for a better experience." Bad: "Turn on microphone access."
-- **Pre-permission window** (optional): one button only, titled "Continue" or "Next", never "Allow". It must lead to the system alert, with no Cancel or Close that skips it unless legal consent requires one.
-- Tracking: show the system App Tracking Transparency alert before collecting any tracking data. Never put an incentive, a fake request, a picture of the alert, or arrows pointing at "Allow" in front of it; App Review rejects these.
+<!-- HIG: privacy -->
+General rules: apple-hig-core, `references/privacy-and-permissions.md`.
+
+- People review and change their choices in System Settings > Privacy & Security.
 - **Outside the Mac App Store, sign with a Developer ID** so Gatekeeper recognizes you as a known developer. (Notarization is also expected but isn't on this HIG page.)
 - **Use App Sandbox.** It is **required for the Mac App Store** and protects people's data from malware.
 - **Don't assume who is signed in:** fast user switching means several people can be active on one Mac.
-- Store secrets in the **Keychain**, never in plaintext files, even with restrictive permissions. Prefer passkeys, Sign in with Apple or Password AutoFill over custom authentication. Add two-factor authentication if you keep passwords, and use Touch ID (`LocalAuthentication`) for kept-alive sessions.
-- Process data on the device when possible. Respect Hide My Email and Mail Privacy Protection. Disclose your data practices in App Store Connect privacy details.
+- Add two-factor authentication if you keep passwords, and use Touch ID (`LocalAuthentication`) for kept-alive sessions.
 - The Core Location location button is not available on macOS (iOS, iPadOS and watchOS only).
 
 Avoid:
-- Asking for permissions at launch "just in case".
-- Vague purpose strings.
-- Pre-alert screens with Allow-like buttons.
 - Unsandboxed App Store builds.
-- Passwords in UserDefaults or plist files.

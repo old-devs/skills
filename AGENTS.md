@@ -32,7 +32,7 @@ Run `claude plugin validate . --strict` after touching either manifest.
 
 ## Platform skill contract
 
-`ui-review` is platform-agnostic. Each platform guideline skill (`macos-hig` today; `ios-hig` and `web-ui` planned) must provide `references/review-checklist.md` (checklist sections in the shared pass order: structure, commands, controls, presentation, visuals, states, accessibility, archetype specifics) and `references/review-notes.md` (severity examples per area, usual questions, evidence recipes per input type), and say so in its SKILL.md. When `ios-hig` starts, move the Apple-wide material tagged "(shared)" in reference Contents lists into a model-invoked reference skill `apple-hig-core`; not before. Guideline skills are named `<platform>-hig` (or `web-ui`), never with "design" in the name.
+`ui-review` is platform-agnostic. Each platform guideline skill (`macos-hig` and `ios-hig` today; `web-ui` planned) must provide `references/review-checklist.md` (checklist sections in the shared pass order: structure, commands, controls, presentation, visuals, states, accessibility, archetype specifics) and `references/review-notes.md` (severity examples per area, usual questions, evidence recipes per input type), and say so in its SKILL.md. Apple-wide material (writing, inclusion, privacy and permissions, SF Symbols, Liquid Glass concepts, states and feedback, sharing, iCloud, App Intents) lives once in the model-invoked reference skill `apple-hig-core`; platform skills keep only platform specifics and point to it. When a rule applies to every Apple platform, put it in the core, not in a platform skill. Guideline skills are named `<platform>-hig` (or `web-ui`), never with "design" in the name.
 
 ## Prose
 

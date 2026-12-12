@@ -61,11 +61,11 @@ Use system controls; they adapt to appearance, accent, accessibility, window sta
 
 ### 5. Apply the visual foundations
 
-System text styles (Body 13 pt, nothing under 10 pt, no Dynamic Type on Mac), semantic colors only, Dark Mode always, Liquid Glass only on the navigation and control layer (never on content), SF Symbols matched to text weight, monospaced digits for values that update or align. Type scale, color values, materials, icons, motion and writing style: `references/foundations.md` (about 510 lines).
+System text styles (Body 13 pt, nothing under 10 pt, no Dynamic Type on Mac), semantic colors only, Dark Mode always, Liquid Glass only on the navigation and control layer (never on content), SF Symbols matched to text weight, monospaced digits for values that update or align. Type scale, color values, Mac materials, app icons and motion: `references/foundations.md` (about 380 lines). Apple-wide rules (writing, SF Symbols, Liquid Glass concepts, privacy) come from calling the Skill tool with "apple-hig-core".
 
 ### 6. Design states and feedback
 
-Plan empty, loading, error, selection and inactive-window states from the start. No splash screens; show content fast and keep the main thread free. Validate inline; errors name the cause and the fix. Undo for every edit and deletion instead of "Are you sure?" alerts. Restore state on relaunch. Settings, documents, notifications, help, onboarding and sharing: `references/patterns.md` (about 530 lines).
+Plan empty, loading, error, selection and inactive-window states from the start. No splash screens; show content fast and keep the main thread free. Validate inline; errors name the cause and the fix. Undo for every edit and deletion instead of "Are you sure?" alerts. Restore state on relaunch. Settings, documents, notifications, help, printing and Mac sharing: `references/patterns.md` (about 490 lines). Apple-wide rules (states and feedback, onboarding, entering data, undo, sharing) come from calling the Skill tool with "apple-hig-core".
 
 ### 7. Accessibility and keyboard
 
@@ -122,7 +122,7 @@ This list lives only here. If a general UI/UX skill is also active, its web and 
 
 - **Design or spec requests:** window structure (an ASCII wireframe helps), the menu bar as a table (menu, items, shortcuts), toolbar items, sidebar sections, Settings panes, key states, and the control for each input with a one-line reason. Save the decisions to `docs/mac-ui.md` when working in a project.
 - **Code requests:** working code with the scenes (main window, `Settings`, `MenuBarExtra` if relevant), `.commands`, toolbar, shortcuts, accessibility labels and tooltips, light and dark support, standard components over custom drawing. When a requirement conflicts with the HIG, build what was asked and name the conflict and the HIG alternative in one sentence.
-- **Audits and critiques:** call the Skill tool with "ui-review".
+- **Audits and critiques:** call the Skill tool with "ui-review" and use its report format (S1/S2/S3 findings with `file:line` citations, Not verified section, fix plan), even when a rewrite is also requested.
 
 ## Contract with ui-review
 

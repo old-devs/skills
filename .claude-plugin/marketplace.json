@@ -9,14 +9,15 @@
     {
       "name": "old-devs-skills",
       "source": "./",
-      "description": "Agent skills for building and reviewing native macOS app UI by Apple's Human Interface Guidelines (SwiftUI, AppKit, Electron, Tauri).",
+      "description": "Agent skills for building and reviewing native macOS, iPhone and iPad app UI by Apple's Human Interface Guidelines (SwiftUI, AppKit, UIKit, Electron, Tauri, React Native, Flutter).",
       "category": "design",
       "keywords": [
         "design",
         "macos",
         "hig",
         "swiftui",
-        "ui-review"
+        "ui-review",
+        "ios"
       ]
     }
   ]

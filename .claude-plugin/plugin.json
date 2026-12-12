@@ -1,7 +1,7 @@
 {
   "name": "old-devs-skills",
   "version": "0.2.0",
-  "description": "old-devs agent skills: build and review native macOS app interfaces against Apple's Human Interface Guidelines.",
+  "description": "old-devs agent skills: build and review native macOS, iPhone and iPad app interfaces against Apple's Human Interface Guidelines.",
   "author": {
     "name": "old-devs",
     "url": "https://github.com/old-devs"
@@ -15,10 +15,15 @@
     "hig",
     "swiftui",
     "appkit",
-    "ui-review"
+    "ui-review",
+    "ios",
+    "ipados",
+    "uikit"
   ],
   "skills": [
     "./skills/design/macos-hig",
+    "./skills/design/ios-hig",
+    "./skills/design/apple-hig-core",
     "./skills/design/ui-review"
   ],
   "license": "MIT"
