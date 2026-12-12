@@ -41,6 +41,22 @@ Or clone the repo and run `scripts/link-skills.sh`, which symlinks every skill i
 
 </details>
 
+## Versions and updates
+
+Releases follow [semantic versioning](https://semver.org): the version is in `.claude-plugin/plugin.json`, each release has a `vX.Y.Z` tag, a [GitHub Release](https://github.com/old-devs/skills/releases) and an entry in [CHANGELOG.md](./CHANGELOG.md).
+
+See which version you have, then update:
+
+```bash
+claude plugin list
+```
+
+```bash
+claude plugin marketplace update old-devs && claude plugin update old-devs-skills@old-devs
+```
+
+Restart Claude Code after an update to load the new version.
+
 ## Skills
 
 ### Design

@@ -40,6 +40,16 @@ Run `claude plugin validate . --strict` after touching either manifest.
 - No em-dashes in prose (`SKILL.md`, references, docs, `README.md`, `CHANGELOG.md`, code comments). Rewrite the sentence with a comma, colon, period, parentheses or a conjunction, whichever it actually wants; never do a blind character substitution.
 - Explain the why behind a rule instead of shouting MUST.
 
+## Releases
+
+Semantic versioning, one version for the whole plugin, kept in `.claude-plugin/plugin.json` (Claude Code offers an update only when it changes):
+
+- **major:** a skill is removed or renamed, or a contract changes (such as the files a platform skill provides to design-review);
+- **minor:** a new skill or new behavior;
+- **patch:** fixes and wording that keep behavior.
+
+Add a line under `## [Unreleased]` in `CHANGELOG.md` with every user-visible change. To release, from a clean `main`, run `scripts/release.sh patch|minor|major --push`: it bumps the version, turns Unreleased into the new section, runs `claude plugin validate . --strict`, commits `chore: release vX.Y.Z`, tags `vX.Y.Z` and pushes. The Release workflow (`.github/workflows/release.yml`) checks that the tag matches `plugin.json` and publishes a GitHub Release with the changelog section as notes.
+
 ## Local install for development
 
 `scripts/link-skills.sh` symlinks every skill outside `deprecated/` into the local skill directories (`~/.claude/skills`, `~/.agents/skills`, and `$CLAUDE_CONFIG_DIR/skills` when that variable is set). A `git pull` then keeps them current; re-run the script after adding, removing or renaming a skill. Pick either the plugin or the symlinks, never both, or every skill shows up twice.

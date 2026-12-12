@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches plugin.json
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(jq -r .version .claude-plugin/plugin.json)"
+          if [ "$tag" != "$version" ]; then
+            echo "::error::tag v$tag does not match plugin.json version $version"
+            exit 1
+          fi
+          jq -e . .claude-plugin/marketplace.json > /dev/null
+
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '
+            $0 ~ "^## \\[" v "\\]" { f = 1; next }
+            /^## \[/ { f = 0 }
+            /^\[[^]]+\]: / { f = 0 }
+            f
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::error::no CHANGELOG.md section for $GITHUB_REF_NAME"
+            exit 1
+          fi
+          {
+            echo
+            echo "Install or update in Claude Code:"
+            echo
+            echo '```bash'
+            echo "claude plugin marketplace add old-devs/skills"
+            echo "claude plugin install old-devs-skills@old-devs"
+            echo '```'
+          } >> notes.md
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
